@@ -1,0 +1,151 @@
+"""<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>茶葉網頁</title>
+    <link rel="stylesheet" href="style2.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- 側邊欄 -->
+    <aside id="sidebar">
+        <button id="toggleBtn" class="toggle-btn">
+            <i class="fas fa-bars"></i>
+        </button>
+        <nav>
+            <ul>
+                <li><a href="begin.html"><i class="fas fa-home"></i> 公司起源</a></li>
+                <li><a href="giftbox.html"><i class="fas fa-gift"></i> 茶葉禮盒</a></li>
+                <li><a href="red_tea.html"><i class="fas fa-mug-hot"></i> 紅茶</a></li>
+                <li><a href="green_tea.html"><i class="fas fa-leaf"></i> 綠茶</a></li>
+                <li><a href="brownrice_tea.html"><i class="fas fa-seedling"></i> 玄米茶</a></li>
+                <li><a href="oolong_tea.html"><i class="fas fa-coffee"></i> 烏龍茶</a></li>
+                <li><a href="baozong_tea.html"><i class="fas fa-spa"></i> 包種茶</a></li>
+                <li><a href="source.html"><i class="fas fa-certificate"></i> 品質來源</a></li>
+                <li><a href="award.html"><i class="fas fa-trophy"></i> 榮獲獎項</a></li>
+                <li><a href="trace.html"><i class="fas fa-search-location"></i> 生產溯源</a></li>
+                <li><a href="report.html"><i class="fas fa-file-alt"></i> 檢驗報告</a></li>
+                <li><a href="contactus.html"><i class="fas fa-envelope"></i> 聯繫我們</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- 主要內容區 -->
+    <div id="mainContent">
+        <!-- 頁首 -->
+        <header>
+            <div class="banner">
+                <img src="images/banner.jpg" alt="Banner">
+                <div class="header-controls">
+                    <div class="language-switch">
+                        <button class="lang-btn active">中文</button>
+                        <button class="lang-btn">English</button>
+                    </div>
+                    <div class="music-control">
+                        <button id="musicBtn" class="music-btn">
+                            <i class="fas fa-music"></i>
+                        </button>
+                        <audio id="bgMusic" loop>
+                            <source src="media/webmusic.mp3" type="audio/mpeg">
+                        </audio>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- 主要內容 -->
+        <main>
+            <article>
+                <h1>歡迎來到我們的茶葉世界</h1>
+                <div class="content">
+                    <p>我們致力於提供最優質的茶葉產品，每一片茶葉都經過精心挑選和處理，確保您能享受到最純正的茶香。</p>
+                </div>
+            </article>
+
+            <div class="products">
+                <section class="section1">
+                    <h2>高山烏龍茶</h2>
+                    <img src="images/oolong.jpg" alt="高山烏龍茶">
+                    <p class="price">NT$ 800</p>
+                </section>
+
+                <section class="section1">
+                    <h2>阿里山綠茶</h2>
+                    <img src="images/green.jpg" alt="阿里山綠茶">
+                    <p class="price">NT$ 600</p>
+                </section>
+
+                <section class="section1">
+                    <h2>日月潭紅茶</h2>
+                    <img src="images/red.jpg" alt="日月潭紅茶">
+                    <p class="price">NT$ 750</p>
+                </section>
+
+                <section class="section1">
+                    <h2>精選包種茶</h2>
+                    <img src="images/baozong.jpg" alt="精選包種茶">
+                    <p class="price">NT$ 700</p>
+                </section>
+
+                <section class="section1">
+                    <h2>香濃玄米茶</h2>
+                    <img src="images/brownrice.jpg" alt="香濃玄米茶">
+                    <p class="price">NT$ 550</p>
+                </section>
+
+                <section class="section1">
+                    <h2>特級禮盒組</h2>
+                    <img src="images/giftbox.jpg" alt="特級禮盒組">
+                    <p class="price">NT$ 1500</p>
+                </section>
+            </div>
+        </main>
+
+        <!-- 頁尾 -->
+        <footer>
+            <div class="footer-content">
+                <div class="footer-left">
+                    <a href="sitemap.html">網站地圖</a>
+                </div>
+                <div class="footer-center">
+                    <p>&copy; 2025 茶葉公司 版權所有</p>
+                </div>
+                <div class="footer-right">
+                    <a href="https://www.facebook.com" target="_blank"><i class="fab fa-facebook"></i></a>
+                    <a href="https://www.instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="https://line.me" target="_blank"><i class="fab fa-line"></i></a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // 側邊欄收合功能
+        const sidebar = document.getElementById('sidebar');
+        const toggleBtn = document.getElementById('toggleBtn');
+        const mainContent = document.getElementById('mainContent');
+
+        toggleBtn.addEventListener('click', function() {
+            sidebar.classList.toggle('collapsed');
+            mainContent.classList.toggle('expanded');
+        });
+
+        // 音樂播放功能
+        const musicBtn = document.getElementById('musicBtn');
+        const bgMusic = document.getElementById('bgMusic');
+        let isPlaying = false;
+
+        musicBtn.addEventListener('click', function() {
+            if (isPlaying) {
+                bgMusic.pause();
+                musicBtn.innerHTML = '<i class="fas fa-music"></i>';
+            } else {
+                bgMusic.play();
+                musicBtn.innerHTML = '<i class="fas fa-pause"></i>';
+            }
+            isPlaying = !isPlaying;
+        });
+    </script>
+</body>
+</html>"""
